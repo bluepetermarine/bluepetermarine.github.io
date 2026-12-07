@@ -77,6 +77,12 @@
   #imciPanel ol li{ margin:0 0 6px; }
   #imciPanel .go{ display:block; text-align:center; text-decoration:none; background:var(--gold); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; letter-spacing:0.03em; padding:11px 16px; border-radius:6px; }
   #imciPanel .go:hover{ background:#b3770a; }
+  #imciPanel button.go{ width:100%; border:0; cursor:pointer; margin:0 0 10px; }
+  #imciPanel button.go[disabled]{ opacity:.6; cursor:wait; }
+  #imciPanel .go.second{ background:var(--navy); }
+  #imciPanel .go.second:hover{ background:#24406a; }
+  #imciPanel .zipmsg{ font-size:13.5px; margin:-4px 0 10px; color:var(--navy-soft); }
+  #imciPanel .zipmsg.err{ color:#b3261e; }
   #imciPanel .small{ font-size:13px; color:var(--navy-soft); margin:12px 0 0; }
   #imciPanel .close{ float:right; cursor:pointer; border:0; background:transparent; font-size:24px; line-height:1; color:var(--navy-soft); padding:0 0 0 10px; }
   @media (max-width:520px){ #imciPanel .row{ flex-wrap:wrap; } #imciPanel .row label{ flex-basis:100%; } }
@@ -132,6 +138,19 @@
     <div class="box">
       <button class="close" id="imciClose" aria-label="Close">&times;</button>
       <h2 id="imciTitle">Upload your documents to IMCI</h2>
+      <div id="imciDirect" hidden>
+        <p>Your whole RCD Navigator project goes to your IMCI project folder as one file. Each new upload replaces the previous one.</p>
+        <ol>
+          <li>Click <b>1. Save project file</b>. One ZIP file, <b id="imciZipName">RCD-Navigator.zip</b>, is saved to your Downloads folder: your boat data and every document attached in the Navigator, sorted by essential requirement.</li>
+          <li>Click <b>2. Open my IMCI project folder</b> and sign in with your IMCI account if asked.</li>
+          <li>Drag the ZIP file into the folder (or use <b>+ New</b> &rarr; <b>Upload files</b>). From the second time on, choose <b>Replace</b> when asked.</li>
+        </ol>
+        <button type="button" class="go" id="imciZip">1. Save project file</button>
+        <p class="zipmsg" id="imciZipMsg" role="status"></p>
+        <a class="go second" id="imciFolder" href="https://files.imci.org/" target="_blank" rel="noopener">2. Open my IMCI project folder</a>
+        <p class="small">Earlier uploads stay in the file's version history on the IMCI server.</p>
+      </div>
+      <div id="imciGeneral">
       <p>Your certification documents go to the IMCI file server (files.imci.org). Sign in with the account IMCI set up for you.</p>
       <div class="row"><label for="imciUser">IMCI username</label><input id="imciUser" type="email" spellcheck="false" autocomplete="off" placeholder="the email IMCI registered"><button class="copy" data-copy="imciUser">Copy</button></div>
       <div class="row"><label for="imciProj">Project number</label><input id="imciProj" type="text" readonly><button class="copy" data-copy="imciProj">Copy</button></div>
@@ -142,6 +161,7 @@
       </ol>
       <a class="go" id="imciGo" href="https://files.imci.org/" target="_blank" rel="noopener">Open IMCI file server</a>
       <p class="small">Files you save from RCD Navigator start with your project number, so IMCI can see which project they belong to. No IMCI account or password yet? Please ask IMCI.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -152,7 +172,7 @@
    keys.json is never cached and carries the build number of the last publish. When this page is
    older (a saved copy, or a tab left open), reload it once with the new number. */
 (function(){
-  var BUILD = "20261205070708";
+  var BUILD = "20261207041750";
   function check(){
     if (BUILD.indexOf("BPM_BUILD") >= 0) return;   /* unpublished source copy */
     fetch("keys.json?t=" + Date.now(), { cache:"no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(k){
@@ -320,7 +340,36 @@
     const u = String($("imciUser").value || "").trim();
     return u ? IMCI_FILES + "login?user=" + encodeURIComponent(u) : IMCI_FILES;
   }
+  // Clients whose IMCI project folder is known (clients.json "imci_folder", filled in by the build, keyed by the
+  // sign-in hash): the panel offers the whole project as one ZIP and opens that folder directly.
+  const IMCI_FOLDERS = {"b0756cbb43017e2e38a9b76fcb2b649fee25ce413c3da5cfed00b0770c33cfe8":"https://files.imci.org/index.php/f/733806"};
+  function imciFolder(){
+    try{ const m = typeof IMCI_FOLDERS === "string" ? {} : IMCI_FOLDERS; return (PAYLOAD && PAYLOAD.h && m[PAYLOAD.h]) || ""; }catch(e){ return ""; }
+  }
+  function zipMsg(t, err){ $("imciZipMsg").textContent = t || ""; $("imciZipMsg").className = "zipmsg" + (err ? " err" : ""); }
+  // the Navigator page holds the files; if another tool page is open in the frame, go back to the Navigator first
+  function navigatorWindow(){
+    const w = $("doc").contentWindow;
+    try{ if (w && typeof w.bpmProjectZip === "function") return Promise.resolve(w); }catch(e){}
+    $("doc").src = DOCUMENT + "?v=" + Date.now();
+    return new Promise(function(res, rej){
+      let n = 0; const t = setInterval(function(){
+        n++; let ww = null; try{ ww = $("doc").contentWindow; if (ww && typeof ww.bpmProjectZip === "function"){ clearInterval(t); setTimeout(function(){ res(ww); }, 800); return; } }catch(e){}
+        if (n > 60){ clearInterval(t); rej(new Error("The RCD Navigator did not open. Please reload the page and try again.")); }
+      }, 500);
+    });
+  }
+  $("imciZip").addEventListener("click", function(){
+    const b = $("imciZip"); b.disabled = true; zipMsg("Building the project file…");
+    navigatorWindow().then(function(w){ return w.bpmProjectZip((PAYLOAD && PAYLOAD.p) || ""); })
+      .then(function(r){ zipMsg("Saved " + r.name + " (" + r.files + " attached document" + (r.files === 1 ? "" : "s") + " plus boat data). Now open your IMCI project folder."); })
+      .catch(function(err){ zipMsg("Could not build the project file: " + (err && err.message || err), true); })
+      .then(function(){ b.disabled = false; });
+  });
   function openImciPanel(){
+    const folder = imciFolder();
+    $("imciDirect").hidden = !folder; $("imciGeneral").hidden = !!folder;
+    if (folder){ $("imciFolder").href = folder; $("imciZipName").textContent = ((PAYLOAD && PAYLOAD.p) || "project") + "-RCD-Navigator.zip"; zipMsg(""); }
     if (!$("imciUser").value) $("imciUser").value = CLIENT_EMAIL || "";
     $("imciProj").value = (PAYLOAD && PAYLOAD.p) || "";
     $("imciGo").href = imciLoginURL();
