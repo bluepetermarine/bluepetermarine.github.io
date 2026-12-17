@@ -108,7 +108,7 @@
     "iso10239_labels.html": "5.5", "iso10239-lpg-ventilation.html": "5.5", "ventilation-checklist.html": "5.5",
     "iso9094_labels.html": "5.6.1",
     "blue-peter-nav-lights.html": "5.7",
-    "iso8099_labels.html": "5.8"
+    "iso8099_labels.html": "5.8", "iso8099-1-checklist.html": "5.8"
   };
 
   /* ---------- texts ---------- */
