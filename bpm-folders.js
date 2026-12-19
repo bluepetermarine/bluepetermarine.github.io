@@ -106,7 +106,7 @@
     "voltage_drop_calculator.html": "5.3", "iso23625-lithium-checklist.html": "5.3",
     "iso8848_checklist.html": "5.4.1", "iso10592_checklist.html": "5.4.1", "iso25197_checklist.html": "5.4.1",
     "iso10239_labels.html": "5.5", "iso10239-lpg-ventilation.html": "5.5", "ventilation-checklist.html": "5.5",
-    "iso9094_labels.html": "5.6.1",
+    "iso9094_labels.html": "5.6.1", "iso9094-checklist.html": "5.6.1",
     "blue-peter-nav-lights.html": "5.7",
     "iso8099_labels.html": "5.8", "iso8099-1-checklist.html": "5.8"
   };
