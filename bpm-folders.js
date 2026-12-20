@@ -92,7 +92,7 @@
     "iso12217-3-option4.html": "3.2", "iso12217-3-option5.html": "3.2", "iso12217-3-option6a.html": "3.2",
     "Window calculator bpm.html": "3.4", "iso12216_labels.html": "3.4", "iso9093_labels.html": "3.4",
     "through-hull-checklist.html": "3.4", "iso9093-checklist.html": "3.4", "ISO9093_Assembly_Test_Report.html": "3.4", "iso9093-assembly-test-report.html": "3.4",
-    "footbasin-10-3-checklist.html": "3.5", "hull-openings-bilge-checklist.html": "3.5",
+    "iso11812-checklist.html": "3.5", "hull-openings-bilge-checklist.html": "3.5",
     "max-load-worksheet.html": "3.6",
     "cleat-checklist.html": "3.9", "iso15084-strong-points-checklist.html": "3.9",
     "iso11592-2-checklist.html": "4", "iso11592-1-checklist.html": "4", "iso11592-1_labels.html": "4", "iso11592-2_labels.html": "4", 
