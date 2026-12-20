@@ -90,7 +90,7 @@
     "iso12217-2-option6.html": "3.2", "iso12217-2-option7.html": "3.2",
     "iso12217-3-option1.html": "3.2", "iso12217-3-option2.html": "3.2", "iso12217-3-option3.html": "3.2",
     "iso12217-3-option4.html": "3.2", "iso12217-3-option5.html": "3.2", "iso12217-3-option6a.html": "3.2",
-    "Window calculator bpm.html": "3.4", "iso12216_labels.html": "3.4", "iso9093_labels.html": "3.4",
+    "Window calculator bpm.html": "3.4", "iso12216-checklist.html": "3.4", "anim-iso12216-hatch-tests.html": "3.4", "iso12216_labels.html": "3.4", "iso9093_labels.html": "3.4",
     "through-hull-checklist.html": "3.4", "iso9093-checklist.html": "3.4", "ISO9093_Assembly_Test_Report.html": "3.4", "iso9093-assembly-test-report.html": "3.4",
     "iso11812-checklist.html": "3.5", "hull-openings-bilge-checklist.html": "3.5",
     "max-load-worksheet.html": "3.6",
