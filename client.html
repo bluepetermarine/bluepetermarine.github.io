@@ -172,7 +172,7 @@
    keys.json is never cached and carries the build number of the last publish. When this page is
    older (a saved copy, or a tab left open), reload it once with the new number. */
 (function(){
-  var BUILD = "20261220143855";
+  var BUILD = "20261220144335";
   function check(){
     if (BUILD.indexOf("BPM_BUILD") >= 0) return;   /* unpublished source copy */
     fetch("keys.json?t=" + Date.now(), { cache:"no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(k){
@@ -285,7 +285,7 @@
     try{
       if (e.gk){
         const g = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(e.gk.iv) }, wk, unb64(e.gk.ct))));
-        localStorage.setItem("bpm_g", JSON.stringify({ kid: k.kid, p: g.p || null, k: g.k || {} }));
+        localStorage.setItem("bpm_g", JSON.stringify({ kid: k.kid, p: g.p || null, a: g.a ? 1 : 0, k: g.k || {} }));
       } else localStorage.removeItem("bpm_g");
     }catch(err){ try{ localStorage.removeItem("bpm_g"); }catch(e2){} }
     return true;
