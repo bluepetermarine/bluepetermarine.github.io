@@ -102,7 +102,7 @@
     "iso21487-diesel-metallic-tank-checklist.html": "5.2.2", "iso21487-petrol-metallic-tank-checklist.html": "5.2.2",
     "iso21487-petrol-nonmetallic-tank-checklist.html": "5.2.2", "iso21487-diesel-metallic-tank.html": "5.2.2",
     "iso21487-diesel-nonmetallic-tank.html": "5.2.2", "iso21487-petrol-metallic-tank.html": "5.2.2",
-    "cable-size-checklist.html": "5.3", "iso13297-electrical-calculator.html": "5.3", "iso13297_labels.html": "5.3",
+    "cable-size-checklist.html": "5.3", "iso13297-checklist.html": "5.3", "anim-iso13297-battery-restraint.html": "5.3", "anim-iso13297-terminal-pull.html": "5.3", "iso13297-electrical-calculator.html": "5.3", "iso13297_labels.html": "5.3",
     "voltage_drop_calculator.html": "5.3", "iso23625-lithium-checklist.html": "5.3",
     "iso8848_checklist.html": "5.4.1", "iso10592-checklist.html": "5.4.1", "iso25197_checklist.html": "5.4.1",
     "iso10239_labels.html": "5.5", "iso10239-lpg-ventilation.html": "5.5", "ventilation-checklist.html": "5.5", "iso10239-checklist.html": "5.5",
