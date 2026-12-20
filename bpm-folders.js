@@ -96,7 +96,7 @@
     "max-load-worksheet.html": "3.6",
     "cleat-checklist.html": "3.9", "iso15084-strong-points-checklist.html": "3.9",
     "object-avoidance-checklist.html": "4", "iso11591-2-object-avoidance.html": "4",
-    "iso11105_labels.html": "5.1.2", "iso11105-petrol-ventilation.html": "5.1.2",
+    "iso11105_labels.html": "5.1.2", "iso11105-petrol-ventilation.html": "5.1.2", "iso11105-checklist.html": "5.1.2",
     "iso10088_labels.html": "5.2.1", "iso10088-diesel-checklist.html": "5.2.1", "iso10088-petrol-checklist.html": "5.2.1",
     "fuel-tank-tests.html": "5.2.2", "iso21487_labels.html": "5.2.2",
     "iso21487-diesel-metallic-tank-checklist.html": "5.2.2", "iso21487-petrol-metallic-tank-checklist.html": "5.2.2",
