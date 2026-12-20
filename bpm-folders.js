@@ -80,7 +80,7 @@
     "builders-plate-generator.html": "2.2",
     "reboarding-checklist.html": "2.3", "iso15085-reboarding-checklist.html": "2.3", "iso15085-test-report.html": "2.3",
     "card-iso15085-5-2.html": "2.3", "card-iso15085-7-3.html": "2.3", "card-iso15085-8-5-2.html": "2.3",
-    "visibility-checklist.html": "2.4",
+    "iso11591-checklist.html": "2.4", "iso11591_labels.html": "2.4",
     "owners-manual.html": "2.5", "iso10240_labels.html": "2.5",
     "iso6185-3-checklist.html": "3.1",
     "iso12217-3-stability.html": "3.2", "iso12217_figures.html": "3.2", "gzmax-calculator.html": "3.2",
