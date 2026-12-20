@@ -78,7 +78,7 @@
     "principal-data-reference.html": "_general", "rcd-master-index.html": "_general",
     "win-generator.html": "2.1", "iso10087-checklist.html": "2.1",
     "builders-plate-generator.html": "2.2",
-    "reboarding-checklist.html": "2.3", "iso15085-reboarding-checklist.html": "2.3", "iso15085-test-report.html": "2.3",
+    "iso15085-checklist.html": "2.3", 
     "card-iso15085-5-2.html": "2.3", "card-iso15085-7-3.html": "2.3", "card-iso15085-8-5-2.html": "2.3",
     "iso11591-checklist.html": "2.4", "iso11591_labels.html": "2.4",
     "owners-manual.html": "2.5", "iso10240_labels.html": "2.5",

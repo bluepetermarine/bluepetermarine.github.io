@@ -22,7 +22,7 @@
   var TOOLS = [
     { id: "win",       esr: "2.1",   title: "Watercraft identification", tool: "WIN generator",                     pages: ["tools/win-generator.html"] },
     { id: "plate",     esr: "2.2",   title: "Builder's plate",           tool: "Builder's plate generator",         pages: ["tools/builders-plate-generator.html"] },
-    { id: "reboard",   esr: "2.3",   title: "Falling overboard and reboarding", tool: "ISO 15085 test report generator", pages: ["reboarding-checklist.html"] },
+    { id: "reboard",   esr: "2.3",   title: "Falling overboard and reboarding", tool: "ISO 15085 falling overboard and reboarding checklist", pages: ["iso15085-checklist.html"] },
     { id: "vis",       esr: "2.4",   title: "Visibility from the main steering position", tool: "ISO 11591 field of vision checklist", pages: ["iso11591-checklist.html"] },
     { id: "maxload",   esr: "3.2",   title: "Stability, freeboard and maximum load", tool: "Maximum load worksheet (ISO 12217)", pages: ["max-load-worksheet.html"], master: true },
     { id: "window",    esr: "3.4",   title: "Openings in hull, deck and superstructure", tool: "Window calculator", pages: ["Window calculator bpm.html"] },
@@ -207,7 +207,7 @@
     tools: {
       win:       { title: "Identification des bateaux", tool: "Générateur de WIN" },
       plate:     { title: "Plaque du constructeur du bateau", tool: "Générateur de plaque du constructeur" },
-      reboard:   { title: "Prévention des chutes par-dessus bord et moyens permettant de remonter à bord", tool: "Générateur de rapport d'essai ISO 15085" },
+      reboard:   { title: "Prévention des chutes par-dessus bord et moyens permettant de remonter à bord", tool: "Liste de contrôle ISO 15085 chutes par-dessus bord et remontée à bord" },
       vis:       { title: "Visibilité à partir du poste de barre principal", tool: "Liste de contrôle du champ de vision ISO 11591" },
       maxload:   { title: "Stabilité, franc-bord et charge maximale", tool: "Feuille de calcul de la charge maximale (ISO 12217)" },
       window:    { title: "Ouvertures dans la coque, le pont et la superstructure", tool: "Calculateur de fenêtres" },
