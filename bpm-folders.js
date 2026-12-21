@@ -77,7 +77,7 @@
     "rcd-navigator.html": "_general", "boat-data-sheet.html": "_general", "principal-data.html": "_general",
     "principal-data-reference.html": "_general", "rcd-master-index.html": "_general",
     "win-generator.html": "2.1", "iso10087-checklist.html": "2.1",
-    "builders-plate-generator.html": "2.2",
+    "builders-plate-generator.html": "2.2", "iso14945-checklist.html": "2.2", "iso14945_plate.html": "2.2",
     "iso15085-checklist.html": "2.3", 
     "card-iso15085-5-2.html": "2.3", "card-iso15085-7-3.html": "2.3", "card-iso15085-8-5-2.html": "2.3",
     "iso11591-checklist.html": "2.4", "iso11591_labels.html": "2.4",

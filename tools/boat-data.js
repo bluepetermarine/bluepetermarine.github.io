@@ -21,7 +21,7 @@
   /* ---------- Tools, in essential requirement order ---------- */
   var TOOLS = [
     { id: "win",       esr: "2.1",   title: "Watercraft identification", tool: "WIN generator",                     pages: ["tools/win-generator.html"] },
-    { id: "plate",     esr: "2.2",   title: "Builder's plate",           tool: "Builder's plate generator",         pages: ["tools/builders-plate-generator.html"] },
+    { id: "plate",     esr: "2.2",   title: "Builder's plate",           tool: "Builder's plate checklist (ISO 14945)", pages: ["iso14945-checklist.html", "iso14945_plate.html"] },
     { id: "reboard",   esr: "2.3",   title: "Falling overboard and reboarding", tool: "ISO 15085 falling overboard and reboarding checklist", pages: ["iso15085-checklist.html"] },
     { id: "vis",       esr: "2.4",   title: "Visibility from the main steering position", tool: "ISO 11591 field of vision checklist", pages: ["iso11591-checklist.html"] },
     { id: "maxload",   esr: "3.2",   title: "Stability, freeboard and maximum load", tool: "Maximum load worksheet (ISO 12217)", pages: ["max-load-worksheet.html"], master: true },
@@ -206,7 +206,7 @@
     },
     tools: {
       win:       { title: "Identification des bateaux", tool: "Générateur de WIN" },
-      plate:     { title: "Plaque du constructeur du bateau", tool: "Générateur de plaque du constructeur" },
+      plate:     { title: "Plaque du constructeur du bateau", tool: "Liste de contrôle de la plaque du constructeur (ISO 14945)" },
       reboard:   { title: "Prévention des chutes par-dessus bord et moyens permettant de remonter à bord", tool: "Liste de contrôle ISO 15085 chutes par-dessus bord et remontée à bord" },
       vis:       { title: "Visibilité à partir du poste de barre principal", tool: "Liste de contrôle du champ de vision ISO 11591" },
       maxload:   { title: "Stabilité, franc-bord et charge maximale", tool: "Feuille de calcul de la charge maximale (ISO 12217)" },
