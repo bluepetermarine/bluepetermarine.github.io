@@ -24,7 +24,7 @@
     { id: "plate",     esr: "2.2",   title: "Builder's plate",           tool: "Builder's plate checklist (ISO 14945)", pages: ["iso14945-checklist.html", "iso14945_plate.html"] },
     { id: "reboard",   esr: "2.3",   title: "Falling overboard and reboarding", tool: "ISO 15085 falling overboard and reboarding checklist", pages: ["iso15085-checklist.html"] },
     { id: "vis",       esr: "2.4",   title: "Visibility from the main steering position", tool: "ISO 11591 field of vision checklist", pages: ["iso11591-checklist.html"] },
-    { id: "maxload",   esr: "3.2",   title: "Stability, freeboard and maximum load", tool: "Maximum load worksheet (ISO 12217)", pages: ["max-load-worksheet.html"], master: true },
+    { id: "maxload",   esr: "3.2",   title: "Stability, freeboard and maximum load", tool: "Maximum load worksheet (ISO 12217)", pages: ["max-load-worksheet.html", "iso14946-checklist.html"], master: true },
     { id: "window",    esr: "3.4",   title: "Openings in hull, deck and superstructure", tool: "Windows, portlights and hatches checklist", pages: ["iso12216-checklist.html"] },
     { id: "bilge",     esr: "3.5",   title: "Flooding",                  tool: "Flooding and dewatering tool",      pages: ["tools/hull-openings-bilge-checklist.html"] },
     { id: "footbasin", esr: "3.5",   title: "Flooding",                  tool: "Cockpit and recess draining checklist",     pages: ["iso11812-checklist.html"] },
