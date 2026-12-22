@@ -28,7 +28,7 @@
     { id: "window",    esr: "3.4",   title: "Openings in hull, deck and superstructure", tool: "Windows, portlights and hatches checklist", pages: ["iso12216-checklist.html"] },
     { id: "bilge",     esr: "3.5",   title: "Bilge pumping",             tool: "Bilge pumping checklist (ISO 15083)", pages: ["iso15083-checklist.html"] },
     { id: "footbasin", esr: "3.5",   title: "Flooding",                  tool: "Cockpit and recess draining checklist",     pages: ["iso11812-checklist.html"] },
-    { id: "cleat",     esr: "3.9",   title: "Anchoring, mooring and towing", tool: "ISO 15084 strong points checklist", pages: ["cleat-checklist.html"] },
+    { id: "cleat",     esr: "3.9",   title: "Anchoring, mooring and towing", tool: "ISO 15084 strong points checklist", pages: ["iso15084-checklist.html", "iso15084_labels.html", "cleat-checklist.html"] },
     { id: "avoid",     esr: "4",     title: "Handling characteristics",  tool: "ISO 11592-2 manoeuvring and maximum power checklist",   pages: ["iso11592-2-checklist.html", "iso11592-1-checklist.html"] },
     { id: "fuel",      esr: "5.2",   title: "Fuel system and fuel tanks", tool: "ISO 21487 fuel tank checklist",   pages: ["iso21487-checklist.html", "iso21487-petrol-metallic-tank-checklist.html", "iso21487-diesel-metallic-tank-checklist.html", "tools/iso21487-diesel-nonmetallic-tank.html", "iso21487-petrol-nonmetallic-tank-checklist.html"], open: "fuel-tank-tests.html" },
     { id: "cable",     esr: "5.3",   title: "Electrical system",         tool: "Electrical systems checklist", pages: ["iso13297-checklist.html"] },
