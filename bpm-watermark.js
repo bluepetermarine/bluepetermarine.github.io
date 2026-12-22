@@ -8,6 +8,7 @@
     1. anything printed or saved as PDF from the browser
     2. PNG / JPEG images downloaded from the page (download links and canvas exports)
     3. images saved with right-click or long-press (pages marked data-images="1")
+    Label and builder's plate pages (data-labels="1") get no watermark at all.
     4. CSV exports (a "Prepared for ..." first line)
     6. saved files get the project number at the start of their name
     5. PDF documents from this site opened through a link (stamped on every page),
@@ -53,6 +54,10 @@
   var PDF_LIB = ROOT + "lib/pdf-lib.min.js";
   var thisScript = document.currentScript;
   var imagesOptIn = thisScript && thisScript.getAttribute("data-images") === "1";
+  /* label and builder's plate pages (data-labels="1"): no watermark at all on print, PDF or
+     downloaded images, because a label with a watermark cannot be fitted on a boat (22 Dec 2026).
+     The sign-in gate above and the project number in file names still apply. */
+  var labelsPage = thisScript && thisScript.getAttribute("data-labels") === "1";
   window.BPM_WATERMARK = TEXT;
 
   /* ---------- 6. project number in the names of saved files ----------
@@ -86,6 +91,8 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+
+  if (labelsPage) return;
 
   /* ---------- 1. print and save as PDF ---------- */
   function addPrintLayer() {
