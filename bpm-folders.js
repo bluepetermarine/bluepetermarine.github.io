@@ -570,3 +570,31 @@
     toast: toast
   };
 })();
+
+/* Close button at the bottom of every checklist page (22 Dec 2026).
+   Checklists open from the Navigator in a new tab: Close shuts that tab; if the browser
+   does not allow it (page opened another way), it goes back to the Navigator. */
+(function(){
+  if (typeof document === 'undefined' || !/checklist/i.test(location.pathname)) return;
+  function add(){
+    if (document.getElementById('bpmCloseBtn')) return;
+    var fr = false; try { fr = localStorage.getItem('bpm.lang') === 'fr'; } catch(e){}
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'bpmCloseBtn';
+    b.textContent = fr ? 'Fermer' : 'Close';
+    b.title = fr ? 'Fermer cette liste de contrôle (vos réponses sont enregistrées)' : 'Close this checklist (your answers are saved)';
+    b.onclick = function(){
+      try { window.close(); } catch(e){}
+      setTimeout(function(){ if (!window.closed) location.href = 'rcd-navigator.html'; }, 250);
+    };
+    var css = document.createElement('style');
+    css.textContent = '#bpmCloseBtn{font:600 15px Barlow,Arial,sans-serif;background:#c8860a;color:#fff;border:2px solid #c8860a;border-radius:8px;padding:8px 20px;cursor:pointer;margin-left:auto}'
+      + '#bpmCloseBtn:hover{background:#a86f06;border-color:#a86f06}'
+      + '.bpm-close-wrap{display:flex;justify-content:center;margin:22px 0 30px}'
+      + '@media print{#bpmCloseBtn,.bpm-close-wrap{display:none!important}}';
+    document.head.appendChild(css);
+    var f = document.querySelector('footer.tools');
+    if (f) f.appendChild(b);
+    else { var w = document.createElement('div'); w.className = 'bpm-close-wrap'; b.style.marginLeft = '0'; w.appendChild(b); document.body.appendChild(w); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
