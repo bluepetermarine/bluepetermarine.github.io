@@ -98,7 +98,7 @@
     "iso11592-2-checklist.html": "4", "iso11592-1-checklist.html": "4", "iso11592-1_labels.html": "4", "iso11592-2_labels.html": "4", 
     "iso11105_labels.html": "5.1.2", "iso11105-checklist.html": "5.1.2",
     "iso10088_labels.html": "5.2.1", "iso10088-diesel-checklist.html": "5.2.1", "iso10088-petrol-checklist.html": "5.2.1",
-    "fuel-tank-tests.html": "5.2.2", "iso21487_labels.html": "5.2.2",
+    "fuel-tank-tests.html": "5.2.2", "iso21487-checklist.html": "5.2.2", "anim-iso21487-tank-tests.html": "5.2.2", "iso21487_labels.html": "5.2.2",
     "iso21487-diesel-metallic-tank-checklist.html": "5.2.2", "iso21487-petrol-metallic-tank-checklist.html": "5.2.2",
     "iso21487-petrol-nonmetallic-tank-checklist.html": "5.2.2", "iso21487-diesel-metallic-tank.html": "5.2.2",
     "iso21487-diesel-nonmetallic-tank.html": "5.2.2", "iso21487-petrol-metallic-tank.html": "5.2.2",

@@ -30,7 +30,7 @@
     { id: "footbasin", esr: "3.5",   title: "Flooding",                  tool: "Cockpit and recess draining checklist",     pages: ["iso11812-checklist.html"] },
     { id: "cleat",     esr: "3.9",   title: "Anchoring, mooring and towing", tool: "ISO 15084 strong points checklist", pages: ["cleat-checklist.html"] },
     { id: "avoid",     esr: "4",     title: "Handling characteristics",  tool: "ISO 11592-2 manoeuvring and maximum power checklist",   pages: ["iso11592-2-checklist.html", "iso11592-1-checklist.html"] },
-    { id: "fuel",      esr: "5.2",   title: "Fuel system and fuel tanks", tool: "ISO 21487 fuel tank checklists",   pages: ["iso21487-petrol-metallic-tank-checklist.html", "iso21487-diesel-metallic-tank-checklist.html", "tools/iso21487-diesel-nonmetallic-tank.html", "iso21487-petrol-nonmetallic-tank-checklist.html"], open: "fuel-tank-tests.html" },
+    { id: "fuel",      esr: "5.2",   title: "Fuel system and fuel tanks", tool: "ISO 21487 fuel tank checklist",   pages: ["iso21487-checklist.html", "iso21487-petrol-metallic-tank-checklist.html", "iso21487-diesel-metallic-tank-checklist.html", "tools/iso21487-diesel-nonmetallic-tank.html", "iso21487-petrol-nonmetallic-tank-checklist.html"], open: "fuel-tank-tests.html" },
     { id: "cable",     esr: "5.3",   title: "Electrical system",         tool: "Electrical systems checklist", pages: ["iso13297-checklist.html"] },
     { id: "vdrop",     esr: "5.3",   title: "Electrical system",         tool: "Voltage drop calculator",           pages: ["tools/voltage_drop_calculator.html"] },
     { id: "vent",      esr: "5.5",   title: "Gas system",                tool: "ISO 10239 LPG ventilation calculator", pages: ["ventilation-checklist.html"] }
@@ -215,7 +215,7 @@
       footbasin: { title: "Envahissement", tool: "Liste de contrôle des cockpits et cavités autovideurs" },
       cleat:     { title: "Ancrage, amarrage et remorquage", tool: "Liste de contrôle des points d'ancrage ISO 15084" },
       avoid:     { title: "Caractéristiques concernant les manœuvres", tool: "Liste de contrôle ISO 11592-2 manœuvres et puissance maximale" },
-      fuel:      { title: "Circuit d'alimentation et réservoirs à carburant", tool: "Listes de contrôle des réservoirs à carburant ISO 21487" },
+      fuel:      { title: "Circuit d'alimentation et réservoirs à carburant", tool: "Liste de contrôle des réservoirs à carburant ISO 21487" },
       cable:     { title: "Système électrique", tool: "Liste de contrôle des installations électriques" },
       vdrop:     { title: "Système électrique", tool: "Calculateur de chute de tension" },
       vent:      { title: "Appareils à gaz", tool: "Calculateur de ventilation GPL ISO 10239" }
