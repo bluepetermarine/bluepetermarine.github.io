@@ -47,9 +47,13 @@
     }
   }
 
-  var TEXT = isClient
-    ? "Prepared for " + info.n + (info.p ? " \u00B7 Project " + info.p : "") + " \u00B7 Blue Peter Marine"
-    : "\u00A9 " + new Date().getFullYear() + " Blue Peter Marine \u00B7 www.ceinspector.com \u00B7 Not for reproduction";
+  /* English, or French on a page with the EN | FR button when French is chosen (see follow() below) */
+  function wording(fr) {
+    return isClient
+      ? (fr ? "Pr\u00E9par\u00E9 pour " : "Prepared for ") + info.n + (info.p ? (fr ? " \u00B7 Projet " : " \u00B7 Project ") + info.p : "") + " \u00B7 Blue Peter Marine"
+      : "\u00A9 " + new Date().getFullYear() + " Blue Peter Marine \u00B7 www.ceinspector.com \u00B7 " + (fr ? "Reproduction interdite" : "Not for reproduction");
+  }
+  var TEXT = wording(false);
   var NAVY = "26,46,74";
   var PDF_LIB = ROOT + "lib/pdf-lib.min.js";
   var thisScript = document.currentScript;
@@ -162,6 +166,22 @@
     if (document.body) addScreenLayer();
     else document.addEventListener("DOMContentLoaded", addScreenLayer);
   }
+
+  /* ---------- language: the watermark follows the EN | FR button ---------- */
+  function follow() {
+    var I = window.BPMI18n; if (!I) return;
+    function put() {
+      var t = wording(I.lang === "fr"); if (t === TEXT) return;
+      TEXT = t; window.BPM_WATERMARK = t; pdfCache = {};
+      ["bpm-wm-print", "bpm-wm-screen", "bpm-wm-tag"].forEach(function (id) {
+        var e = document.getElementById(id); if (!e) return;
+        if (id === "bpm-wm-tag") e.textContent = t;
+        else e.querySelectorAll("text").forEach(function (x) { x.textContent = t; });
+      });
+    }
+    put(); I.onChange(put);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", follow); else follow();
 
   /* ---------- shared: stamp a canvas ---------- */
   function stamp(ctx, w, h) {

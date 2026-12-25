@@ -80,7 +80,7 @@
   function unfit(p) { if (p && p.__fs !== undefined) p.style.fontSize = p.__fs; }
   function text(n) {
     var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)) return;
-    if (p.closest && p.closest(".bpm-lang,[data-nofr],#bpm-wm-print,#micPrint")) return;
+    if (p.closest && p.closest(".bpm-lang,[data-nofr],#bpm-wm-print,#bpm-wm-screen,#bpm-wm-tag,#micPrint")) return;
     if (n.__fr !== undefined && n.nodeValue === n.__fr) return;
     var en = n.nodeValue, fr = tr(en);
     if (fr === null) { n.__fr = undefined; unfit(p); return; }
