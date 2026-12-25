@@ -76,7 +76,7 @@
   function unfit(p) { if (p && p.__fs !== undefined) p.style.fontSize = p.__fs; }
   function text(n) {
     var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)) return;
-    if (p.closest && p.closest(".bpm-lang,[data-nofr],#bpm-wm-print")) return;
+    if (p.closest && p.closest(".bpm-lang,[data-nofr],#bpm-wm-print,#micPrint")) return;
     if (n.__fr !== undefined && n.nodeValue === n.__fr) return;
     var en = n.nodeValue, fr = tr(en);
     if (fr === null) { n.__fr = undefined; unfit(p); return; }
@@ -116,6 +116,8 @@
   }
   var title = null;
   function run(lang) {
+    /* French button words are longer: tighter side padding in the animations' button row */
+    root.document.documentElement.classList.toggle("bpm-fr", lang === "fr");
     if (title === null) title = document.title;
     if (lang === "fr") { walk(document.body); document.title = tr(title) || title; }
     else { back(); document.title = title; }
@@ -127,6 +129,9 @@
   root.BPMFr = { add: add, missing: missing, tr: tr };
 
   function start() {
+    var css = document.createElement("style");
+    css.textContent = ".bpm-fr .ctrl{padding-left:7px!important;padding-right:7px!important}.bpm-fr .szbtn{padding-left:7px!important;padding-right:7px!important}";
+    document.head.appendChild(css);
     run(I.lang);
     I.onChange(run);
     new MutationObserver(function (ms) {
