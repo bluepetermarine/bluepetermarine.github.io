@@ -84,6 +84,7 @@
     if (n.__fr !== undefined && n.nodeValue === n.__fr) return;
     var en = n.nodeValue, fr = tr(en);
     if (fr === null) { n.__fr = undefined; unfit(p); return; }
+    if (p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.value);   /* the answer behind a translated choice stays the English one: saved files and calculations do not change */
     var a = /^\s*/.exec(en)[0], z = /\s*$/.exec(en)[0];
     if (/'$/.test(fr)) z = "";   /* l' + étape */
     if (/^[;:]/.test(fr) && !a) a = "\u00A0";
