@@ -34,12 +34,16 @@
   }
   function one(s) {
     if (Object.prototype.hasOwnProperty.call(exact, s)) return exact[s];
+    var spare = null;   /* a pattern whose filled-in words have no French is only used when no better one fits */
     for (var i = 0; i < tpl.length; i++) {
       var m = tpl[i].re.exec(s); if (!m) continue;
-      var v = {}; tpl[i].names.forEach(function (n, j) { v[n] = /\d/.test(n) ? m[j + 1] : (one(m[j + 1]) || m[j + 1]); });
-      return tpl[i].fr.replace(/\{(\w)\}/g, function (x, n) { return v[n] != null ? v[n] : x; });
+      var v = {}, all = true;
+      tpl[i].names.forEach(function (n, j) { if (/\d/.test(n)) v[n] = m[j + 1]; else { v[n] = one(m[j + 1]); if (v[n] === null) { all = false; v[n] = m[j + 1]; } } });
+      var out = tpl[i].fr.replace(/\{(\w)\}/g, function (x, n) { return v[n] != null ? v[n] : x; });
+      if (all) return out;
+      if (spare === null) spare = out;
     }
-    return null;
+    return spare;
   }
   /* French spacing that must not break over a line */
   function nb(s) { return s.replace(/ ([?:;!%\u00BB])/g, "\u00A0$1").replace(/\u00AB /g, "\u00AB\u00A0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0"); }
@@ -105,10 +109,10 @@
     while ((n = w.nextNode())) l.push(n);
     l.forEach(text);
   }
-  function back() {
-    var w = document.createTreeWalker(document.body, 4), n;
+  function back(doc) {
+    var w = document.createTreeWalker(doc.body, 4), n;
     while ((n = w.nextNode())) if (n.__fr !== undefined && n.nodeValue === n.__fr) { n.nodeValue = n.__en; n.__fr = undefined; unfit(n.parentNode); }
-    document.querySelectorAll(SEL).forEach(function (e) {
+    doc.querySelectorAll(SEL).forEach(function (e) {
       var o = e.__frA; if (!o) return;
       for (var a in o) if (e.getAttribute(a) === o[a][1]) e.setAttribute(a, o[a][0]);
       e.__frA = null;
@@ -120,7 +124,25 @@
     root.document.documentElement.classList.toggle("bpm-fr", lang === "fr");
     if (title === null) title = document.title;
     if (lang === "fr") { walk(document.body); document.title = tr(title) || title; }
-    else { back(); document.title = title; }
+    else { back(document); document.title = title; }
+    document.querySelectorAll("iframe[data-fr]").forEach(frame);
+  }
+  /* a drawing tool inside the page (iframe data-fr, same site) follows the same button */
+  function frame(f) {
+    var d = null; try { d = f.contentDocument; } catch (e) {}
+    if (!d || !d.body) return;
+    if (I.lang === "fr") { walk(d.body); watch(d.body); } else back(d);
+  }
+  function watch(body) {
+    if (body.__bpmFr) return; body.__bpmFr = true;
+    new MutationObserver(function (ms) {
+      if (I.lang !== "fr") return;
+      ms.forEach(function (m) {
+        if (m.type === "childList") m.addedNodes.forEach(walk);
+        else if (m.type === "characterData") text(m.target);
+        else attrs(m.target);
+      });
+    }).observe(body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
   ["alert", "confirm"].forEach(function (f) {
     var o = root[f]; if (!o) return;
@@ -134,14 +156,8 @@
     document.head.appendChild(css);
     run(I.lang);
     I.onChange(run);
-    new MutationObserver(function (ms) {
-      if (I.lang !== "fr") return;
-      ms.forEach(function (m) {
-        if (m.type === "childList") m.addedNodes.forEach(walk);
-        else if (m.type === "characterData") text(m.target);
-        else attrs(m.target);
-      });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    watch(document.body);
+    document.querySelectorAll("iframe[data-fr]").forEach(function (f) { f.addEventListener("load", function () { frame(f); }); });
   }
 
   /* texts that all test animations share */
