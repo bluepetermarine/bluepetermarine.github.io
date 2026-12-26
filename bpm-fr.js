@@ -145,9 +145,15 @@
       });
     }).observe(body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
+  /* messages of more than one line keep their lines when every line is known */
+  function say(m) {
+    if (m.indexOf("\n") < 0) return tr(m) || m;
+    var all = true, l = m.split("\n").map(function (x) { var f = tr(x); if (f === null && /[A-Za-z]{2}/.test(x)) all = false; return f === null ? x : f; });
+    return all ? l.join("\n") : (tr(m) || l.join("\n"));
+  }
   ["alert", "confirm"].forEach(function (f) {
     var o = root[f]; if (!o) return;
-    root[f] = function (m) { return o.call(root, I.lang === "fr" ? (tr(String(m)) || m) : m); };
+    root[f] = function (m) { return o.call(root, I.lang === "fr" ? say(String(m)) : m); };
   });
   root.BPMFr = { add: add, missing: missing, tr: tr };
 
