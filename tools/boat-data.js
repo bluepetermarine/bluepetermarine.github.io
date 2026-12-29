@@ -294,10 +294,386 @@
       lpgFlued: { label: "Appareils au GPL à flamme nue avec conduit de fumée, puissance totale F" }
     }
   } };
+  /* German terms follow the German editions of the EN ISO standards and Directive 2013/53/EU */
+  L10N.de = {
+ "ui": {
+  "prefilled": "Aus Ihren Bootsdaten übernommen (RCD Navigator, Schritt 1). Sie können es hier ändern.",
+  "setInSheet": "In Schritt 1 des RCD Navigator festgelegt. Dort ändern.",
+  "chip": "Bootsdaten: {boat}{n} · Im RCD Navigator ändern",
+  "chipFields": " · {n} Felder ausgefüllt",
+  "chipEmpty": "Füllen Sie Schritt 1 des RCD Navigator einmal aus, dann ist dieses Werkzeug vorausgefüllt",
+  "yourProject": "Ihr Projekt"
+ },
+ "tools": {
+  "win": {
+   "title": "Kennzeichnung der Wasserfahrzeuge",
+   "tool": "WIN-Generator"
+  },
+  "plate": {
+   "title": "Plakette des Herstellers des Wasserfahrzeugs",
+   "tool": "Checkliste Hersteller-Schild (ISO 14945)"
+  },
+  "reboard": {
+   "title": "Schutz vor dem Überbordfallen und Wiedereinstiegsmittel",
+   "tool": "Checkliste ISO 15085 Überbordfallen und Wiedereinstieg"
+  },
+  "vis": {
+   "title": "Sicht vom Hauptsteuerstand",
+   "tool": "Checkliste Sichtfeld ISO 11591"
+  },
+  "maxload": {
+   "title": "Stabilität, Freibord und maximale Zuladung",
+   "tool": "Arbeitsblatt Maximale Zuladung (ISO 12217)"
+  },
+  "window": {
+   "title": "Öffnungen im Bootskörper, im Deck und in den Aufbauten",
+   "tool": "Checkliste Fenster, Bullaugen und Luken"
+  },
+  "bilge": {
+   "title": "Lenzen der Bilge",
+   "tool": "Checkliste Lenzeinrichtungen (ISO 15083)"
+  },
+  "footbasin": {
+   "title": "Überflutung",
+   "tool": "Checkliste Plichten und Rezesse"
+  },
+  "cleat": {
+   "title": "Ankern, Vertäuen und Schleppen",
+   "tool": "Checkliste Festpunkte ISO 15084"
+  },
+  "avoid": {
+   "title": "Bedienungseigenschaften",
+   "tool": "Checkliste ISO 11592-2 Manövrieren und maximale Motorleistung"
+  },
+  "fuel": {
+   "title": "Kraftstoffsystem und Kraftstofftanks",
+   "tool": "Checkliste Kraftstofftanks ISO 21487"
+  },
+  "cable": {
+   "title": "Elektrisches System",
+   "tool": "Checkliste Elektrische Anlagen"
+  },
+  "vdrop": {
+   "title": "Elektrisches System",
+   "tool": "Spannungsfallrechner"
+  },
+  "vent": {
+   "title": "Gassystem",
+   "tool": "LPG-Belüftungsrechner ISO 10239"
+  }
+ },
+ "fields": {
+  "projectNumber": {
+   "label": "Projektnummer",
+   "hint": "Zum Ablegen Ihrer Daten, steht auf jedem Bericht"
+  },
+  "manufacturer": {
+   "label": "Hersteller",
+   "hint": "Eingetragener Name oder eingetragene Marke"
+  },
+  "model": {
+   "label": "Modellname",
+   "hint": "Modellbezeichnung, zum Beispiel Voyager 650"
+  },
+  "designCategory": {
+   "label": "Entwurfskategorie",
+   "hint": "Höchste beanspruchte Entwurfskategorie",
+   "options": {
+    "A": "A — Hochsee",
+    "B": "B — Außerhalb von Küstengewässern",
+    "C": "C — Küstennahe Gewässer",
+    "D": "D — Geschützte Gewässer"
+   }
+  },
+  "boatType": {
+   "label": "Bootstyp",
+   "options": {
+    "motor": "Motorboot, Einrumpf",
+    "motor_multi": "Motorboot, Mehrrumpf (Motorkatamaran)",
+    "sail_mono": "Segelboot, Einrumpf",
+    "sail_multi": "Segelboot, Mehrrumpf",
+    "inflatable": "Aufblasbares Boot oder RIB"
+   }
+  },
+  "engineFuel": {
+   "label": "Antriebsmotor",
+   "hint": "Kraftstoff des Antriebsmotors oder der Antriebsmotoren. Entscheidet, welche Normen und Anforderungen gelten",
+   "options": {
+    "none": "Kein Motor (nur Segel oder Paddel)",
+    "diesel": "Diesel",
+    "petrol": "Ottokraftstoff (Benzin)",
+    "electric": "Elektrisch",
+    "hybrid": "Hybrid (Diesel und elektrisch)",
+    "lpg": "LPG-Motor (Gas)"
+   }
+  },
+  "generator": {
+   "label": "Generator an Bord",
+   "hint": "Auch ein kleiner Notgenerator, zum Beispiel auf einem Elektroboot",
+   "options": {
+    "none": "Kein Generator",
+    "diesel": "Dieselgenerator",
+    "petrol": "Generator mit Ottomotor",
+    "lpg": "LPG-Generator"
+   }
+  },
+  "modelYear": {
+   "label": "Modelljahr",
+   "hint": "Das Modelljahr ist das Jahr, in dem das Boot auf den Markt kommen soll. Der Hersteller vergibt es für das Modell (ISO 10087). Es ist der letzte Teil der WIN und kann vom Baujahr abweichen: Ein im Oktober 2026 gebautes Boot kann Modelljahr 2027 haben. Vier Ziffern, zum Beispiel 2027"
+  },
+  "winCraftType": {
+   "label": "Bootsart für die WIN",
+   "options": {
+    "Monohull with Transom": "Einrumpf mit Spiegel",
+    "Monohull without Transom": "Einrumpf ohne Spiegel",
+    "Catamaran": "Katamaran",
+    "Trimaran": "Trimaran",
+    "Inflatable Boat": "Aufblasbares Boot"
+   }
+  },
+  "countryCode": {
+   "label": "Ländercode des Herstellers",
+   "hint": "ISO-Ländercode, zum Beispiel ZA",
+   "unit": "2 Buchstaben"
+  },
+  "manufacturerCode": {
+   "label": "Herstellercode (MIC)",
+   "unit": "3 Zeichen"
+  },
+  "serialNumber": {
+   "label": "Seriennummer des Rumpfes",
+   "unit": "5 Zeichen"
+  },
+  "buildMonth": {
+   "label": "Monat der Herstellung",
+   "options": {
+    "1": "Januar",
+    "2": "Februar",
+    "3": "März",
+    "4": "April",
+    "5": "Mai",
+    "6": "Juni",
+    "7": "Juli",
+    "8": "August",
+    "9": "September",
+    "10": "Oktober",
+    "11": "November",
+    "12": "Dezember"
+   }
+  },
+  "buildYear": {
+   "label": "Jahr der Herstellung"
+  },
+  "mfrStreet": {
+   "label": "Straße des Herstellers",
+   "hint": "Nur Straße und Hausnummer. Ort, Postleitzahl und Land haben eigene Felder"
+  },
+  "mfrTown": {
+   "label": "Ort des Herstellers"
+  },
+  "mfrPostCode": {
+   "label": "Postleitzahl des Herstellers"
+  },
+  "mfrCountry": {
+   "label": "Land des Herstellers",
+   "hint": "Vollständiger Name des Landes, zum Beispiel Südafrika"
+  },
+  "notifiedBody": {
+   "label": "Kennnummer der notifizierten Stelle",
+   "hint": "Nur wenn eine notifizierte Stelle beteiligt ist: ihre vierstellige Nummer, zum Beispiel 0609"
+  },
+  "mfrOutsideEU": {
+   "label": "Hersteller außerhalb der EU",
+   "hint": "Ein Hersteller außerhalb der EU benennt einen in der EU ansässigen Bevollmächtigten (Sportbootrichtlinie, Artikel 8)",
+   "options": {
+    "no": "Nein, der Hersteller ist in der EU",
+    "yes": "Ja, außerhalb der EU: Ein Bevollmächtigter ist benannt"
+   }
+  },
+  "repName": {
+   "label": "Name des Bevollmächtigten"
+  },
+  "repStreet": {
+   "label": "Straße des Bevollmächtigten",
+   "hint": "Nur Straße und Hausnummer"
+  },
+  "repTown": {
+   "label": "Ort des Bevollmächtigten"
+  },
+  "repPostCode": {
+   "label": "Postleitzahl des Bevollmächtigten"
+  },
+  "repCountry": {
+   "label": "Land des Bevollmächtigten",
+   "hint": "Ein Mitgliedstaat der EU"
+  },
+  "nbName": {
+   "label": "Name der notifizierten Stelle"
+  },
+  "nbStreet": {
+   "label": "Straße der notifizierten Stelle",
+   "hint": "Nur Straße und Hausnummer"
+  },
+  "nbTown": {
+   "label": "Ort der notifizierten Stelle"
+  },
+  "nbPostCode": {
+   "label": "Postleitzahl der notifizierten Stelle"
+  },
+  "nbCountry": {
+   "label": "Land der notifizierten Stelle"
+  },
+  "deckType": {
+   "label": "Deck",
+   "hint": "Geschlossen: wetterdichtes Deck und Aufbauten über dem ganzen Boot. Teilweise geschlossen: teilweise gedeckt, zum Beispiel Vordeck mit offener Plicht. Offen: kein Deck oder nur kleine Decks an den Enden",
+   "options": {
+    "full": "Geschlossen (voll gedeckt)",
+    "part": "Teilweise geschlossen (teil gedeckt)",
+    "open": "Offen"
+   }
+  },
+  "integralExhaust": {
+   "label": "Integriertes Abgassystem",
+   "hint": "Integriertes Abgassystem: Die Abgase treten durch den Motor oder den Antrieb selbst aus, meist unter Wasser durch die Propellernabe: alle Außenborder und Z-Antriebe mit Auspuff durch den Propeller. Ein Innenborder oder Z-Antrieb mit eigenem Abgasauslass in Rumpf oder Spiegel hat kein integriertes Abgassystem. Entscheidet, ob der Bootsbauer das Geräusch bewerten muss (Sportbootrichtlinie, Anhang I.C)",
+   "options": {
+    "yes": "Ja",
+    "no": "Nein"
+   }
+  },
+  "hullMaterial": {
+   "label": "Baumaterial des Rumpfes",
+   "options": {
+    "frp": "Faserverstärkter Kunststoff (GFK)",
+    "al": "Aluminium, Aluminiumlegierungen",
+    "steel": "Stahl, Stahllegierungen",
+    "wood": "Holz",
+    "other": "Anderes"
+   }
+  },
+  "hullMaterialOther": {
+   "label": "Anderes Rumpfmaterial (beschreiben)"
+  },
+  "module": {
+   "label": "Modul für Entwurf und Bau"
+  },
+  "maxPersons": {
+   "label": "Höchstzahl der Personen",
+   "hint": "Für die höchste Entwurfskategorie",
+   "unit": "Personen"
+  },
+  "maxLoad": {
+   "label": "Maximale Zuladung für das Hersteller-Schild (mMBP)",
+   "hint": "Anforderung 3.6 und Hersteller-Schild: Personen (je 75 kg), persönliche Gegenstände, Vorräte, Ladung, tragbare Tanks, Beiboot und Zusatzausrüstung, OHNE den Inhalt fester Kraftstoff- und Wassertanks. Für die richtige Berechnung das Arbeitsblatt Maximale Zuladung nutzen (Anforderung 3.6)"
+  },
+  "propulsion": {
+   "label": "Motoreinbau",
+   "options": {
+    "none": "Kein Motor",
+    "outboard": "Außenborder",
+    "sterndrive": "Z-Antrieb, getrennter Auspuff",
+    "sterndrive_ie": "Z-Antrieb mit integriertem Abgassystem (durch den Antrieb)",
+    "inboard_prop": "Innenborder mit Propeller",
+    "inboard_shaft": "Innenborder mit Wellenanlage",
+    "saildrive": "Saildrive",
+    "waterjet": "Strahlantrieb",
+    "pod": "Pod-Antrieb",
+    "other": "Anderer"
+   }
+  },
+  "engineCount": {
+   "label": "Anzahl der Antriebsmotoren",
+   "hint": "1 bei einem Motor, 2 bei zwei Motoren"
+  },
+  "maxPower": {
+   "label": "Maximale Nennleistung des Motors",
+   "hint": "Ohne Motor leer lassen"
+  },
+  "lh": {
+   "label": "Rumpflänge, LH",
+   "hint": "ISO 8666"
+  },
+  "maxSpeed": {
+   "label": "Höchstgeschwindigkeit",
+   "unit": "Knoten"
+  },
+  "lwl": {
+   "label": "Wasserlinienlänge, LWL",
+   "hint": "ISO 8666, Boot aufrecht im Entwurfstrimm. Bei Mehrrumpfbooten der längste einzelne Rumpf. Nicht die LWL im beladenen Zustand bei Ankunft aus dem Arbeitsblatt Maximale Zuladung"
+  },
+  "beam": {
+   "label": "Rumpfbreite, BH",
+   "hint": "ISO 8666, für die Konformitätserklärung"
+  },
+  "bcb": {
+   "label": "Breite zwischen den Rumpfmitten, BCB",
+   "hint": "Nur Katamarane und Trimarane: Querabstand zwischen den Auftriebsschwerpunkten der äußeren Rümpfe (ISO 12217-2, 3.4.5). Entscheidet, ob das Boot als Einrumpfboot bewertet wird (LH > 5 BCB)"
+  },
+  "draught": {
+   "label": "Maximaler Tiefgang, Tmax",
+   "hint": "ISO 8666, für die Konformitätserklärung"
+  },
+  "mldc": {
+   "label": "Verdrängung beladen, mLDC",
+   "hint": "ISO 8666 und ISO 12217, maximaler Beladungszustand: Leichtbeladungszustand plus maximale Zuladung, MIT festen Kraftstoff- und Wassertanks bei 95 % (nicht der beladene Zustand bei Ankunft mit Tanks bei 10 %). Für die richtige Berechnung das Arbeitsblatt Maximale Zuladung nutzen (Anforderung 3.6)"
+  },
+  "tankManufacturer": {
+   "label": "Hersteller des Kraftstofftanks",
+   "hint": "Nur bei fertig gekauftem Tank: das Unternehmen, das ihn gebaut hat. Bei selbst gebautem Tank leer lassen"
+  },
+  "tankModel": {
+   "label": "Modell oder Typ des Kraftstofftanks",
+   "hint": "Nur bei fertig gekauftem Tank: Modell- oder Typbezeichnung auf der Konformitätserklärung des Tankherstellers (ISO 21487). Bei selbst gebautem Tank leer lassen"
+  },
+  "tankMaterial": {
+   "label": "Werkstoff des Kraftstofftanks",
+   "options": {
+    "Aluminium alloy": "Metall: Aluminiumlegierung",
+    "Stainless steel": "Metall: nichtrostender Stahl",
+    "Copper": "Metall: Kupfer, innen verzinnt",
+    "Mild steel": "Metall: Baustahl, feuerverzinkt",
+    "Aluminized steel": "Metall: aluminierter Stahl",
+    "hdpe": "Kunststoff: Polyethylen hoher Dichte (HDPE), zum Beispiel rotationsgeformt",
+    "ldpe": "Kunststoff: Polyethylen niedriger Dichte (LDPE)",
+    "frp": "Kunststoff: faserverstärkter Kunststoff (GFK), nicht integriert",
+    "other-nm": "Anderer nicht metallener Werkstoff"
+   }
+  },
+  "tankCapacity": {
+   "label": "Fassungsvermögen des Kraftstofftanks"
+  },
+  "dcVoltage": {
+   "label": "Spannung des DC-Systems",
+   "options": {
+    "12": "12 V DC",
+    "24": "24 V DC",
+    "48": "48 V DC"
+   }
+  },
+  "acPhase": {
+   "label": "AC-System",
+   "hint": "Drehstromanlagen können auch EN 60092-507 nutzen",
+   "options": {
+    "none": "Kein AC-System",
+    "single": "Einphasiges AC",
+    "three": "Drehstrom (dreiphasiges AC)"
+   }
+  },
+  "acVoltage": {
+   "label": "Spannung des AC-Systems",
+   "hint": "Ohne AC-System leer lassen"
+  },
+  "lpgUnflued": {
+   "label": "LPG-Geräte ohne Rauchabzug, Gesamtleistung U"
+  },
+  "lpgFlued": {
+   "label": "LPG-Geräte mit offenem Brenner und Rauchabzug, Gesamtleistung F"
+  }
+ }
+};
 
   function lang() {
     if (root.BPMI18n) return root.BPMI18n.lang;
-    try { return localStorage.getItem("bpm.lang") || "en"; } catch (e) { return "en"; }
+    try { return localStorage.getItem("bpm.lang") === "fr" ? "fr" : "en"; }   /* pages without the language switch have no German */ catch (e) { return "en"; }
   }
   function tr(kind, id, prop, english) {
     var l = L10N[lang()], o = l && l[kind] && l[kind][id];

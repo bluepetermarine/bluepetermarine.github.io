@@ -1,5 +1,5 @@
 /*!
- * Blue Peter Marine — RCD Navigator language switch (EN / FR)
+ * Blue Peter Marine — RCD Navigator language switch (EN / FR / DE)
  *
  * One page, two languages. English is the source and stays in the page.
  * Other languages are added as a list of texts, keyed by a short name.
@@ -28,8 +28,9 @@
   "use strict";
 
   var KEY = "bpm.lang";
-  var LANGS = ["en", "fr"];
-  var NAMES = { en: "English", fr: "Français" };
+  /* German: only on pages that have German texts (window.BPM_DE, set just before this script). Elsewhere a client who chose DE sees English and keeps the choice. */
+  var LANGS = root.BPM_DE ? ["en", "fr", "de"] : ["en", "fr"];
+  var NAMES = { en: "English", fr: "Français", de: "Deutsch" };
   var dict = {};
   var listeners = [];
 
@@ -90,6 +91,11 @@
 
     set: function (lang, quiet) {
       if (LANGS.indexOf(lang) < 0 || lang === api.lang) return;
+      /* from one translation to another: first back to the English source, then on */
+      if (lang !== "en" && api.lang !== "en") {
+        api.lang = "en";
+        listeners.forEach(function (fn) { try { fn("en"); } catch (e) {} });
+      }
       api.lang = lang;
       if (!quiet) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
       if (root.document) api.apply();
@@ -114,7 +120,7 @@
       var box = document.createElement("div");
       box.className = "bpm-lang" + (where ? "" : " bpm-lang-fixed");
       box.setAttribute("role", "group");
-      box.setAttribute("aria-label", "Language / Langue");
+      box.setAttribute("aria-label", "Language / Langue / Sprache");
       LANGS.forEach(function (l) {
         var b = document.createElement("button");
         b.type = "button"; b.setAttribute("data-lang", l); b.setAttribute("lang", l);

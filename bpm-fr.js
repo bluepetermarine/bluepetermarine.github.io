@@ -50,7 +50,7 @@
   /* whole text first; otherwise sentence by sentence, the longest known run first */
   function tr(s) {
     var k = norm(s);
-    if (!k || !/[A-Za-z]{2}/.test(k.replace(/\{\{[^}]*\}\}/g, "").replace(/^ISO [\d-]+$/, "").replace(/\b(mm|min|kg|kN|kPa|bar|ln|mML|mMBP|LC|LH)\b/g, ""))) return null;   /* only numbers and units */
+    if (!k || !/^e\.g\./.test(k) && !/[A-Za-z]{2}/.test(k.replace(/\{\{[^}]*\}\}/g, "").replace(/^ISO [\d-]+$/, "").replace(/\b(mm|min|kg|kN|kPa|bar|ln|mML|mMBP|LC|LH)\b/g, ""))) return null;   /* only numbers and units */
     if (Object.prototype.hasOwnProperty.call(cache, k)) return cache[k];
     var out = one(k);
     if (out === null) {
